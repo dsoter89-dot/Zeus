@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+*.log
+logs/
+llama.cpp/
+*.gguf
+*.apk
+.buildozer/
+build/
+dist/
+memory/*.db
+
+main.py.backup*
