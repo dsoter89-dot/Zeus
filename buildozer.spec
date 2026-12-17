@@ -431,6 +431,7 @@ ios.codesign.allowed = false
 
 
 [buildozer]
+warn_on_root = 0
 
 # (int) Log level (0 = error only, 1 = info, 2 = debug (with command output))
 log_level = 2
