@@ -9,19 +9,18 @@ jobs:
   build-android:
     name: Compiler ZEUS pour Android
     runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/kivy/buildozer:latest
 
     steps:
       - name: Récupérer le projet
         uses: actions/checkout@v4
 
       - name: Construire l'APK
-        uses: ArtemSBulgakov/buildozer-action@v1
-        id: buildozer
-        with:
-          buildozer_version: stable
+        run: buildozer android debug
 
       - name: Publier le fichier APK
         uses: actions/upload-artifact@v4
         with:
           name: ZEUS-Android
-          path: ${{ steps.buildozer.outputs.filename }}
+          path: bin/*.apk
