@@ -20,7 +20,7 @@ jobs:
         run: |
           SDK="$HOME/.buildozer/android/platform/android-sdk"
           mkdir -p "$SDK"
-          curl -L https://dl.google.com/android/repository/commandlinetools-linux-6514223_latest.zip -o /tmp/android-tools.zip
+          wget -O /tmp/android-tools.zip https://dl.google.com/android/repository/commandlinetools-linux-6514223_latest.zip
           unzip -q /tmp/android-tools.zip -d "$SDK"
           yes | "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" "platform-tools" "build-tools;35.0.0" "platforms;android-36"
 
