@@ -151,6 +151,7 @@ class Message(Label):
 class ZeusApp(App):
     def build(self):
         self.title = "ZEUS"
+        Window.softinput_mode = "resize"
 
         root = BoxLayout(
             orientation="vertical",
@@ -337,8 +338,8 @@ class ZeusApp(App):
 
         except Exception as e:
             Clock.schedule_once(
-                lambda dt: self.add_message(
-                    "ZEUS", "Connexion impossible : " + str(e), False
+                lambda dt, error=str(e): self.add_message(
+                    "ZEUS", "Connexion impossible : " + error, False
                 )
             )
 
